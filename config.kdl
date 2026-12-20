@@ -1,0 +1,696 @@
+
+// ============================================================
+// NIRI LAPTOP CONFIG
+// Czech QWERTZ | Noctalia | Catppuccin Mocha
+// ============================================================
+
+
+// -------------------- INPUT --------------------
+
+input {
+    mod-key "Super"
+
+    keyboard {
+        xkb {
+            layout "cz"
+        }
+    }
+
+    touchpad {
+        tap
+        dwt
+        natural-scroll
+        accel-speed 0.2
+        accel-profile "adaptive"
+        scroll-method "two-finger"
+    }
+
+    mouse {
+        accel-profile "adaptive"
+    }
+
+    trackpoint {
+        accel-profile "adaptive"
+    }
+}
+
+
+// -------------------- LAYOUT --------------------
+
+layout {
+    gaps 12
+
+    center-focused-column "on-overflow"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width {
+        proportion 0.5
+    }
+
+    focus-ring {
+        width 3
+        active-color "#b4befe"
+        inactive-color "#585b70"
+    }
+
+    border {
+        off
+        width 2
+        active-color "#ffc87f"
+        inactive-color "#505050"
+        urgent-color "#f38ba8"
+    }
+
+    shadow {
+        on
+        softness 30
+        spread 5
+        offset x=0 y=5
+        color "#0007"
+    }
+}
+
+
+// -------------------- STARTUP --------------------
+
+spawn-sh-at-startup "dex --autostart --environment niri"
+spawn-at-startup "noctalia"
+
+
+// -------------------- HOTKEY OVERLAY --------------------
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+
+// -------------------- SCREENSHOTS --------------------
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+
+// -------------------- ANIMATIONS --------------------
+
+animations {
+    // Default Niri animations
+}
+
+
+// -------------------- WINDOW RULES --------------------
+
+// Firefox Picture in Picture
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Rounded corners
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+// KDE applications floating
+window-rule {
+    match app-id=r#"^org\.kde\.ark$"#
+    match app-id=r#"^org\.kde\.kpat$"#
+    match app-id=r#"^org\.kde\.kompare$"#
+    match app-id=r#"^org\.kde\.kwrite"#
+    open-floating true
+}
+
+
+// -------------------- KEYBINDS --------------------
+
+binds {
+
+    // ===== APPLICATIONS =====
+
+    Mod+T hotkey-overlay-title="Terminal - Kitty" {
+        spawn "kitty";
+    }
+
+    Mod+D hotkey-overlay-title="Noctalia Search" {
+        spawn-sh "noctalia msg panel-toggle launcher";
+    }
+
+    Mod+B hotkey-overlay-title="Browser - Falkon" {
+        spawn "falkon";
+    }
+
+    Mod+E hotkey-overlay-title="Editor - Kate" {
+        spawn "kate";
+    }
+
+    F12 hotkey-overlay-title="Quick Access Terminal" {
+        spawn "kitten" "quick-access-terminal";
+    }
+
+    // ===== OVERVIEW =====
+
+    Mod+O repeat=false {
+        toggle-overview;
+    }
+
+    // ===== WINDOW MANAGEMENT =====
+
+    Mod+Q repeat=false {
+        close-window;
+    }
+
+    Mod+V {
+        toggle-window-floating;
+    }
+
+    Mod+Shift+V {
+        switch-focus-between-floating-and-tiling;
+    }
+
+    Mod+F {
+        maximize-column;
+    }
+
+    Mod+Shift+F {
+        fullscreen-window;
+    }
+
+    Mod+W {
+        toggle-column-tabbed-display;
+    }
+
+    // ===== FOCUS WINDOWS =====
+
+    Mod+Left {
+        focus-column-left;
+    }
+
+    Mod+Right {
+        focus-column-right;
+    }
+
+    Mod+Up {
+        focus-window-up;
+    }
+
+    Mod+Down {
+        focus-window-down;
+    }
+
+    Mod+H {
+        focus-column-left;
+    }
+
+    Mod+L {
+        focus-column-right;
+    }
+
+    Mod+J {
+        focus-window-down;
+    }
+
+    Mod+K {
+        focus-window-up;
+    }
+
+    Mod+Home {
+        focus-column-first;
+    }
+
+    Mod+End {
+        focus-column-last;
+    }
+
+    // ===== MOVE WINDOWS =====
+
+    Mod+Ctrl+Left {
+        move-column-left;
+    }
+
+    Mod+Ctrl+Right {
+        move-column-right;
+    }
+
+    Mod+Ctrl+Up {
+        move-window-up;
+    }
+
+    Mod+Ctrl+Down {
+        move-window-down;
+    }
+
+    Mod+Ctrl+H {
+        move-column-left;
+    }
+
+    Mod+Ctrl+L {
+        move-column-right;
+    }
+
+    Mod+Ctrl+J {
+        move-window-down;
+    }
+
+    Mod+Ctrl+K {
+        move-window-up;
+    }
+
+    Mod+Ctrl+Home {
+        move-column-to-first;
+    }
+
+    Mod+Ctrl+End {
+        move-column-to-last;
+    }
+
+    // ===== MONITORS =====
+
+    Mod+Shift+Left {
+        focus-monitor-left;
+    }
+
+    Mod+Shift+Right {
+        focus-monitor-right;
+    }
+
+    Mod+Shift+Up {
+        focus-monitor-up;
+    }
+
+    Mod+Shift+Down {
+        focus-monitor-down;
+    }
+
+    Mod+Shift+H {
+        focus-monitor-left;
+    }
+
+    Mod+Shift+L {
+        focus-monitor-right;
+    }
+
+    Mod+Shift+K {
+        focus-monitor-up;
+    }
+
+    Mod+Shift+J {
+        focus-monitor-down;
+    }
+
+    Mod+Shift+Ctrl+Left {
+        move-column-to-monitor-left;
+    }
+
+    Mod+Shift+Ctrl+Right {
+        move-column-to-monitor-right;
+    }
+
+    Mod+Shift+Ctrl+Up {
+        move-column-to-monitor-up;
+    }
+
+    Mod+Shift+Ctrl+Down {
+        move-column-to-monitor-down;
+    }
+
+    // ===== WORKSPACES - CZECH QWERTZ =====
+    // 1 = ě
+    // 2 = š
+    // 3 = č
+    // 4 = ř
+    // 5 = ž
+    // 6 = ý
+    // 7 = á
+    // 8 = í
+    // 9 = é
+
+    Mod+ecaron {
+        focus-workspace 1;
+    }
+
+    Mod+scaron {
+        focus-workspace 2;
+    }
+
+    Mod+ccaron {
+        focus-workspace 3;
+    }
+
+    Mod+rcaron {
+        focus-workspace 4;
+    }
+
+    Mod+zcaron {
+        focus-workspace 5;
+    }
+
+    Mod+yacute {
+        focus-workspace 6;
+    }
+
+    Mod+aacute {
+        focus-workspace 7;
+    }
+
+    Mod+iacute {
+        focus-workspace 8;
+    }
+
+    Mod+eacute {
+        focus-workspace 9;
+    }
+
+    // ===== MOVE COLUMN TO WORKSPACE =====
+
+    Mod+Ctrl+ecaron {
+        move-column-to-workspace 1;
+    }
+
+    Mod+Ctrl+scaron {
+        move-column-to-workspace 2;
+    }
+
+    Mod+Ctrl+ccaron {
+        move-column-to-workspace 3;
+    }
+
+    Mod+Ctrl+rcaron {
+        move-column-to-workspace 4;
+    }
+
+    Mod+Ctrl+zcaron {
+        move-column-to-workspace 5;
+    }
+
+    Mod+Ctrl+yacute {
+        move-column-to-workspace 6;
+    }
+
+    Mod+Ctrl+aacute {
+        move-column-to-workspace 7;
+    }
+
+    Mod+Ctrl+iacute {
+        move-column-to-workspace 8;
+    }
+
+    Mod+Ctrl+eacute {
+        move-column-to-workspace 9;
+    }
+
+    // ===== WORKSPACE NAVIGATION =====
+
+    Mod+Page_Down {
+        focus-workspace-down;
+    }
+
+    Mod+Page_Up {
+        focus-workspace-up;
+    }
+
+    Mod+U {
+        focus-workspace-down;
+    }
+
+    Mod+I {
+        focus-workspace-up;
+    }
+
+    Mod+Shift+Page_Down {
+        move-workspace-down;
+    }
+
+    Mod+Shift+Page_Up {
+        move-workspace-up;
+    }
+
+    Mod+Shift+U {
+        move-workspace-down;
+    }
+
+    Mod+Shift+I {
+        move-workspace-up;
+    }
+
+    Mod+Ctrl+Page_Down {
+        move-column-to-workspace-down;
+    }
+
+    Mod+Ctrl+Page_Up {
+        move-column-to-workspace-up;
+    }
+
+    // ===== COLUMN MANAGEMENT =====
+
+    Mod+BracketLeft {
+        consume-or-expel-window-left;
+    }
+
+    Mod+BracketRight {
+        consume-or-expel-window-right;
+    }
+
+    Mod+Comma {
+        consume-window-into-column;
+    }
+
+    Mod+Period {
+        expel-window-from-column;
+    }
+
+    Mod+R {
+        switch-preset-column-width;
+    }
+
+    Mod+Shift+R {
+        switch-preset-window-height;
+    }
+
+    Mod+Ctrl+R {
+        reset-window-height;
+    }
+
+    Mod+C {
+        center-column;
+    }
+
+    Mod+Ctrl+C {
+        center-visible-columns;
+    }
+
+    Mod+Ctrl+F {
+        expand-column-to-available-width;
+    }
+
+    // ===== FINE WINDOW SIZING =====
+
+    Mod+Minus {
+        set-column-width "-3%";
+    }
+
+    Mod+Equal {
+        set-column-width "+3%";
+    }
+
+    Mod+Shift+Minus {
+        set-window-height "-3%";
+    }
+
+    Mod+Shift+Equal {
+        set-window-height "+3%";
+    }
+
+    // ===== MOUSE SCROLL WORKSPACE NAVIGATION =====
+
+    Mod+Shift+WheelScrollDown cooldown-ms=150 {
+        focus-workspace-down;
+    }
+
+    Mod+Shift+WheelScrollUp cooldown-ms=150 {
+        focus-workspace-up;
+    }
+
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 {
+        move-column-to-workspace-down;
+    }
+
+    Mod+Ctrl+WheelScrollUp cooldown-ms=150 {
+        move-column-to-workspace-up;
+    }
+
+    Mod+WheelScrollRight {
+        focus-column-right;
+    }
+
+    Mod+WheelScrollLeft {
+        focus-column-left;
+    }
+
+    Mod+Ctrl+WheelScrollRight {
+        move-column-right;
+    }
+
+    Mod+Ctrl+WheelScrollLeft {
+        move-column-left;
+    }
+
+    // ===== SCREENSHOTS =====
+
+    Print {
+        screenshot;
+    }
+
+    Ctrl+Print {
+        screenshot-screen;
+    }
+
+    Alt+Print {
+        screenshot-window;
+    }
+
+    // ===== VOLUME =====
+
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+";
+    }
+
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
+    }
+
+    XF86AudioMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+    }
+
+    XF86AudioMicMute allow-when-locked=true {
+        spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+    }
+
+    // ===== MEDIA =====
+
+    XF86AudioPlay allow-when-locked=true {
+        spawn-sh "playerctl play-pause";
+    }
+
+    XF86AudioStop allow-when-locked=true {
+        spawn-sh "playerctl stop";
+    }
+
+    XF86AudioPrev allow-when-locked=true {
+        spawn-sh "playerctl previous";
+    }
+
+    XF86AudioNext allow-when-locked=true {
+        spawn-sh "playerctl next";
+    }
+
+    // ===== BRIGHTNESS =====
+
+    XF86MonBrightnessUp allow-when-locked=true {
+        spawn "brightnessctl" "--class=backlight" "set" "+10%";
+    }
+
+    XF86MonBrightnessDown allow-when-locked=true {
+        spawn "brightnessctl" "--class=backlight" "set" "10%-";
+    }
+
+    // ===== LOCK / SESSION =====
+
+    Mod+Escape allow-inhibiting=false {
+        toggle-keyboard-shortcuts-inhibit;
+    }
+
+    Mod+Shift+E {
+        quit;
+    }
+
+    Ctrl+Alt+Delete {
+        quit;
+    }
+
+    Mod+Shift+P {
+        power-off-monitors;
+    }
+
+    // ===== HOTKEY HELP =====
+
+    Mod+Shift+Slash {
+        show-hotkey-overlay;
+    }
+}
+
+
+// -------------------- RECENT WINDOWS --------------------
+
+recent-windows {
+    debounce-ms 750
+    open-delay-ms 150
+
+    highlight {
+        active-color "#b4befe"
+        urgent-color "#f38ba8"
+        padding 20
+        corner-radius 8
+    }
+
+    previews {
+        max-height 480
+        max-scale 0.5
+    }
+
+    binds {
+        Alt+Tab {
+            next-window;
+        }
+
+        Alt+Shift+Tab {
+            previous-window;
+        }
+
+        Alt+grave {
+            next-window filter="app-id";
+        }
+
+        Alt+Shift+grave {
+            previous-window filter="app-id";
+        }
+
+        Mod+Tab {
+            next-window;
+        }
+
+        Mod+Shift+Tab {
+            previous-window;
+        }
+
+        Mod+grave {
+            next-window filter="app-id";
+        }
+
+        Mod+Shift+grave {
+            previous-window filter="app-id";
+        }
+    }
+}
+
+
+// -------------------- ENVIRONMENT --------------------
+
+environment {
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    XDG_SESSION_TYPE "wayland"
+    XDG_CURRENT_DESKTOP "niri"
+}
+
+
+// -------------------- CURSOR --------------------
+
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 24
+}
